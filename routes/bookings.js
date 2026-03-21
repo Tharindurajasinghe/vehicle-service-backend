@@ -7,11 +7,13 @@ const {
   updateBookingStatus,
   deleteBooking,
   getDashboardStats,
+  trackByPhone,
 } = require("../controllers/bookingController");
 const { protect } = require("../middleware/authMiddleware");
 
-// Stats route must come before /:id to avoid conflict
+// Stats and track routes must come before /:id to avoid conflict
 router.get("/stats", protect, getDashboardStats);
+router.get("/track/:phone", trackByPhone);  // Public - customer tracking
 
 router.post("/", createBooking);               // Public - customer submits booking
 router.get("/", protect, getAllBookings);       // Private - admin views all

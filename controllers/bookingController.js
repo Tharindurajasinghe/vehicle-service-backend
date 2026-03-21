@@ -133,6 +133,27 @@ const getDashboardStats = async (req, res) => {
   }
 };
 
+// @desc    Track bookings by phone number (customer)
+// @route   GET /api/bookings/track/:phone
+// @access  Public
+const trackByPhone = async (req, res) => {
+  try {
+    const phone = req.params.phone.trim();
+
+    const bookings = await Booking.find({ phone })
+      .sort({ createdAt: -1 })
+      .select("customerName vehicleNumber serviceType date time status notes createdAt");
+
+    if (bookings.length === 0) {
+      return res.status(404).json({ message: "No bookings found for this phone number" });
+    }
+
+    res.status(200).json(bookings);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to track bookings", error: error.message });
+  }
+};
+
 module.exports = {
   createBooking,
   getAllBookings,
@@ -140,4 +161,5 @@ module.exports = {
   updateBookingStatus,
   deleteBooking,
   getDashboardStats,
+  trackByPhone,
 };
